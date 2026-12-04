@@ -7,4 +7,4 @@
 - Dalamud rules: nothing reaches the game server, no automation; the plugin only changes what the player's own client draws.
 - Several Claude windows and agents may work on this repo at once, so make each change in its own git worktree, stage files by name and don't use `git stash` (the `everise` plugin's guard, switched on in `.claude/settings.json`, blocks the commands that would trample others' work).
 - Releases (`release` skill): a `vX.Y.Z.W` tag on `main` runs `.github/workflows/release.yaml`, which publishes `latest.zip` and the `repo.json` feed players add in Dalamud. Release only when the user says so.
-- Keep `README.md` in step with what the plugin does, in the same pull request, and document only what exists.
+- Keep `README.md` (for players only: what it does, install, settings) and `DEVELOPMENT.md` (building, trying a build, releases) in step with what the plugin does, in the same pull request, and document only what exists.

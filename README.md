@@ -1,32 +1,39 @@
 # Hide My Sign
 
-A Dalamud plugin for Final Fantasy XIV that hides the sign (Attack 1, Bind 2, …) placed on your own character, or makes it see-through, so head markers such as limit cut numbers stay readable. Only your screen changes: the rest of the party still sees the sign, and nothing is sent to the server.
+A [Dalamud](https://github.com/goatcorp/Dalamud) plugin for Final Fantasy XIV. When someone puts a sign (Attack 1, Bind 2, …) on your character, it can cover the head marker under it, such as your limit cut number. Hide My Sign hides that sign, or makes it see-through, **only on your screen**: the rest of the party still sees it, and nothing is sent to the server.
 
-`/hidemysign` opens the settings:
+So you still know which sign you have, it can show it somewhere else: in a small window you place once, or in chat.
 
-- **Hide it** or **Make it see-through** (with an opacity slider).
-- **Only inside duties**: leave the sign as usual elsewhere.
-- **Show my sign somewhere else**, so you still know your number without targeting yourself:
-  - **In a small window I can place**: your sign's icon (and, if you like, its name, "Attack 1") at the size you choose. Unlocked, it shows a sample to drag into place; **Lock it in place** makes it click-through and fixed, with no background, shown only while you have a sign.
+![Hide My Sign](HideMySign/images/icon.png)
+
+## Install
+
+Hide My Sign isn't on Dalamud's official plugin list: you add its plugin repository once, then install it like any other plugin.
+
+1. In the game, type `/xlsettings` and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, Dalamud first shows a **READ THIS FIRST!** warning: custom repositories aren't checked by the Dalamud team, so only add ones from people you trust. After a few seconds, press **Ok, I have read and understood this warning**.
+3. Paste this URL into the empty field, press **+**, and make sure **Enabled** is ticked next to it:
+   ```
+   https://github.com/denis-coccodi/ffxiv-hide-my-sign/releases/latest/download/repo.json
+   ```
+   Then press the **Save** button.
+4. Type `/xlplugins`, open **All Plugins**, search for **Hide My Sign** and press **Install**.
+5. Type `/hidemysign` to open its settings.
+
+Updates arrive like any plugin's, in `/xlplugins`. To remove it, uninstall it there and delete the URL from the repository list.
+
+## Settings
+
+`/hidemysign` (or the gear button in the plugin list) opens them:
+
+- **Hide it** or **Make it see-through**, with an opacity slider.
+- **Only inside duties**: leave the sign as usual everywhere else.
+- **Show my sign somewhere else**:
+  - **In a small window I can place**: your sign's icon, at the size you choose, optionally with its name ("Attack 1"). While unlocked it shows a sample: drag it where you want it, then tick **Lock it in place**. Locked, it can't be moved, clicks go through it, and it only appears while you have a sign.
   - **Say in chat when I'm marked**: "You're marked: Attack 3."
 
-The sign next to your name in the party list is left alone.
-
-## Development
-
-Needs the .NET 10 SDK and XIVLauncher with Dalamud installed (the build uses its dev files in `%AppData%\XIVLauncher\addon\Hooks\dev`).
-
-```
-dotnet build -c Release
-dotnet format --verify-no-changes
-```
-
-Warnings are build errors. The first build sets up two git hooks: Conventional Commits messages, and both checks above before every push. Changes go through pull requests to `main` (see [CLAUDE.md](CLAUDE.md)); a tag `vX.Y.Z.W` on `main` releases that version (`.github/workflows/release.yaml`, `tools/New-RepoJson.ps1`).
-
-### Try a development build
-
-Every local build also copies the plugin to `%LOCALAPPDATA%\HideMySign\DevPlugin`; a [test run](https://github.com/denis-coccodi/ffxiv-hide-my-sign/actions/workflows/test.yaml) has one to download too. In the game, add `%LOCALAPPDATA%\HideMySign\DevPlugin\HideMySign.dll` written out in full (e.g. `C:\Users\<you>\AppData\Local\HideMySign\DevPlugin\HideMySign.dll`) under `/xlsettings` → Experimental → Dev Plugin Locations, press **+** and save, then enable it in `/xlplugins` → Dev Tools → Installed Dev Plugins, with its automatic reloading on.
+The sign next to your name in the party list is left as it is.
 
 ## License
 
-[AGPL-3.0](LICENSE).
+[AGPL-3.0](LICENSE). Building it yourself: [DEVELOPMENT.md](DEVELOPMENT.md).
