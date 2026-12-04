@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- The assembly name, HideMySign, is the plugin's InternalName. -->
+    <Author>Denis Coccodi</Author>
+    <Name>Hide My Sign</Name>
+    <Punchline>Hide or fade the sign over your own head, so you can see your head marker.</Punchline>
+    <Description>Hides the sign (Attack 1, Bind 2, …) placed on your own character, or makes it see-through, only on your screen: everyone else still sees it, and nothing is sent to the server. Head markers such as limit cut numbers stay visible. /hidemysign opens the settings.</Description>
+    <Tags>marker;sign;nameplate;raid</Tags>
+    <RepoUrl>https://github.com/denis-coccodi/ffxiv-hide-my-sign</RepoUrl>
+    <!-- An installed plugin's icon comes from its own manifest; pinned to this version's tag. -->
+    <IconUrl>https://raw.githubusercontent.com/denis-coccodi/ffxiv-hide-my-sign/v$(Version)/HideMySign/images/icon.png</IconUrl>
+  </PropertyGroup>
+
+  <!-- Dalamud shows images/icon.png next to the DLL for a dev plugin. -->
+  <ItemGroup>
+    <None Include="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Every local build also lands in one fixed folder, so Dalamud's Dev Plugin Location is set once. CI doesn't copy. -->
+  <PropertyGroup>
+    <DevPluginDir Condition="'$(DevPluginDir)' == '' And '$(CI)' != 'true'">$(LOCALAPPDATA)\HideMySign\DevPlugin</DevPluginDir>
+  </PropertyGroup>
+
+  <Target Name="CopyToDevPluginDir" AfterTargets="DefaultDalamudPackager$(Configuration)" Condition="'$(DevPluginDir)' != ''">
+    <ItemGroup>
+      <DevPluginFile Include="$(OutDir)HideMySign.dll;$(OutDir)HideMySign.pdb;$(OutDir)HideMySign.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(DevPluginFile)" DestinationFolder="$(DevPluginDir)" Condition="Exists('%(FullPath)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(OutDir)images\icon.png" DestinationFolder="$(DevPluginDir)\images" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Dev plugin: $(DevPluginDir)\HideMySign.dll" />
+  </Target>
+
+</Project>

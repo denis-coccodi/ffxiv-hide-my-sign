@@ -1,0 +1,10 @@
+# Working in this repo
+
+- This repo is **Hide My Sign**, a Dalamud plugin for Final Fantasy XIV: it hides or fades the sign (Attack 1, Bind 2, …) over the player's own head, only on their screen, so head markers such as limit cut numbers stay readable, and can show that sign in a small overlay or in chat instead.
+- Every change goes through a branch named `bugfix/<description>` for a bug fix (`hotfix/` when a released version is broken) or `feature/<description>` for anything else, with Conventional Commits messages (`fix(overlay): …`, checked by the commit-msg hook in `.githooks`, which the first `dotnet build` sets up) and a pull request to `main`. `main` rejects direct pushes and requires the `test` check. Follow the `feature-branch` skill before the first edit.
+- `dotnet build -c Release` then `dotnet format --verify-no-changes` must both pass before pushing; the `test` check and the `pre-push` git hook run the same. Warnings are build errors, with .NET's recommended analyzers and the banned APIs in `BannedSymbols.txt`.
+- Follow the `dalamud-plugin` skill for anything that touches Dalamud or the game, and verify Dalamud, Lumina and FFXIVClientStructs APIs against the installed versions (`%AppData%\XIVLauncher\addon\Hooks\dev`) rather than memory. Keep files under 300 lines.
+- Dalamud rules: nothing reaches the game server, no automation; the plugin only changes what the player's own client draws.
+- Several Claude windows and agents may work on this repo at once, so make each change in its own git worktree, stage files by name and don't use `git stash` (the `everise` plugin's guard, switched on in `.claude/settings.json`, blocks the commands that would trample others' work).
+- Releases (`release` skill): a `vX.Y.Z.W` tag on `main` runs `.github/workflows/release.yaml`, which publishes `latest.zip` and the `repo.json` feed players add in Dalamud. Release only when the user says so.
+- Keep `README.md` in step with what the plugin does, in the same pull request, and document only what exists.
